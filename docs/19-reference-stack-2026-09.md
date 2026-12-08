@@ -219,7 +219,15 @@ First production run of the [`okhp3-local-ai-stack-upgrade`](../skills/okhp3-loc
 
 Each container upgrade also retired its overdue November rollback and pruned that image, so `qdrant-prev` and `searxng-prev` are now the 2026-12-08 copies. Retire all three `-prev` containers after about 2026-12-14. OpenClaw (auto-update) and Tailscale (self-updates) were left to their own updaters.
 
-SearXNG logs 19 engines that can't register at startup (Adobe Stock, AOL, Presearch, Reddit, Wikipedia, Wikidata and others). That is not from this upgrade: the 2026.11.15 container logged the same 19 at every start. `settings.yml` is a full 280-engine copy rather than `use_default_settings`, so trimming those engines, or moving to `use_default_settings` with overrides, is a cleanup for later.
+**SearXNG engine cleanup (2026-12-08 00:53).** Both the old and new containers logged 19 engines that couldn't register at every start; `settings.yml` is a full 280-engine copy from May 2026 rather than `use_default_settings`. Three causes:
+
+| Engines | Cause | Fix |
+|---|---|---|
+| Adobe Stock (3), AOL (3), Presearch (4), Reddit, SVGRepo, Library of Congress, Cara | Engine modules removed upstream | Removed from `settings.yml` |
+| torch, ahmia | `.onion` engines; no Tor proxy here | Removed |
+| Wikipedia, Wikidata, OpenStreetMap | Now require `general.contact_url` (Wikimedia user-agent policy) | `contact_url` set to the OverKill Hill site; all three load again |
+
+Backup at `~/searxng/config/settings.yml.bak-<timestamp>`; the launcher restores it automatically if health fails. Result: 280 -> 264 engines, zero load errors, Wikipedia infoboxes back in results, Open WebUI search through `host.docker.internal` 200. Google currently returns 403 (24-hour suspension) and Startpage errors, so results come from Brave and DuckDuckGo; that's upstream rate limiting of a home IP, not configuration. Moving to `use_default_settings` with a short override list would stop this file going stale again.
 
 Probe note: calling Ollama over the tailnet by its MagicDNS name returns **403**. That's Ollama's own Host-header guard (when bound to loopback it accepts only localhost-style or IP hosts), so the 403 proves the Tailscale Serve TCP path and Ollama are both up. Tailnet clients should call Ollama by the Mac's tailnet IP, which is how the laptop was verified on 2026-11-06.
 
