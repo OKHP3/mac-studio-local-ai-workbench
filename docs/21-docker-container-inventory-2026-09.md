@@ -1,17 +1,17 @@
-# Docker container inventory and naming legend (2026-09-25, updated 2026-11-25)
+# Docker container inventory and naming legend (2026-09-25, updated 2026-12-08)
 
 Docker Desktop on the Mac Studio shows **3 running services**, up to **3 stopped `-prev` rollback copies** during a retention window after an upgrade, and any OpenClaw sandbox containers.
 
-## Legend (2026-11-25)
+## Legend (2026-12-08)
 
 | Container | Role | Bind | Expected state | Keep? |
 |---|---|---|---|---|
-| `open-webui` | Open WebUI v0.13.5, chat front end (Tailscale Serve `:8443` in front) | `127.0.0.1:3000` | Running, restart=always | Yes, core service |
-| `qdrant` | Qdrant v1.20.2 vector DB (currently holds almost no data; not yet Open WebUI's `VECTOR_DB`) | `127.0.0.1:6333-6334` | Running, restart=always | Yes, core service |
-| `searxng` | SearXNG private web search, pinned dated tag `2026.11.15-2d500cb6b` (feeds OpenClaw via `127.0.0.1:8888` and Open WebUI via `host.docker.internal:8888`) | `127.0.0.1:8888` | Running, restart=always | Yes, core service |
-| `open-webui-prev` | Rollback copy, Open WebUI v0.13.4 | none | Stopped, restart=no | Until ~2026-11-23, then delete with its image |
-| `qdrant-prev` | Rollback copy, Qdrant v1.20.0 | none | Stopped, restart=no | Until ~2026-11-23, then delete with its image |
-| `searxng-prev` | Rollback copy, SearXNG `2026.11.5-3e95f6cd2` | none | Stopped, restart=no | Until ~2026-11-23, then delete with its image |
+| `open-webui` | Open WebUI v0.14.0, chat front end (Tailscale Serve `:8443` in front) | `127.0.0.1:3000` | Running, restart=always | Yes, core service |
+| `qdrant` | Qdrant v1.20.3 vector DB (currently holds almost no data; not yet Open WebUI's `VECTOR_DB`) | `127.0.0.1:6333-6334` | Running, restart=always | Yes, core service |
+| `searxng` | SearXNG private web search, pinned dated tag `2026.12.6-410179429` (feeds OpenClaw via `127.0.0.1:8888` and Open WebUI via `host.docker.internal:8888`) | `127.0.0.1:8888` | Running, restart=always | Yes, core service |
+| `open-webui-prev` | Rollback copy, Open WebUI v0.13.5 | none | Stopped, restart=no | Until ~2026-12-14, then delete with its image |
+| `qdrant-prev` | Rollback copy, Qdrant v1.20.2 | none | Stopped, restart=no | Until ~2026-12-14, then delete with its image |
+| `searxng-prev` | Rollback copy, SearXNG `2026.11.15-2d500cb6b` | none | Stopped, restart=no | Until ~2026-12-14, then delete with its image |
 | auto-named MCP containers (`github-mcp-server`, `awesome-copilot`) | Started on demand by an MCP client with `docker run` | none | Running while the client uses them | Managed by the client; disposable |
 | `openclaw-sbx-workspace-<hash>` | OpenClaw agent sandbox, one per chat session (`sandbox.mode: all`, session scope) | none | Running while the session is live | Managed by OpenClaw; disposable |
 
@@ -43,7 +43,26 @@ Cleanup 2026-09-25: deleted 8 stopped `openclaw-sbx-workspace-*` containers (b80
 - Or switch sandbox scope from session to agent (one container per agent, name becomes stable) if cross-session workspace sharing is acceptable.
 - Manual sweep: delete stopped `openclaw-sbx-*` rows in Docker Desktop any time; never touch running ones.
 
+## Disk image location (2026-12-07)
+
+Docker Desktop's disk image (`Docker.raw`, 18 GB in use) lives on the external volume at `/Volumes/OKH-Local/07_Local_LLMs/docker-desktop/DockerDesktop`, set in Settings > VM resources > Disk image location. Docker Desktop copied it and removed the internal copy; the internal disk now has 188 GB free. Consequence: Docker Desktop, and so all three services, depend on `OKH-Local` being mounted when it starts.
+
+Don't let maintenance scripts quit Docker Desktop. On 2026-12-07 a disk-cleanup script did, and Open WebUI, Qdrant and SearXNG went down with it until Docker was restarted (doc 19, Maintenance 2026-12-07).
+
 ## Image cleanup
+
+### 2026-12-07
+
+| Image | Used by | Status |
+|---|---|---|
+| `ghcr.io/open-webui/open-webui:v0.14.0` | `open-webui` | Keep |
+| `ghcr.io/open-webui/open-webui:v0.13.5` | `open-webui-prev` | Delete with the rollback (~2026-12-14) |
+| `qdrant/qdrant:v1.20.3` | `qdrant` | Keep (upgraded 2026-12-08) |
+| `qdrant/qdrant:v1.20.2` | `qdrant-prev` | Delete with the rollback (~2026-12-14) |
+| `searxng/searxng:2026.12.6-410179429` | `searxng` | Keep (upgraded 2026-12-08) |
+| `searxng/searxng:2026.11.15-2d500cb6b` | `searxng-prev` | Delete with the rollback (~2026-12-14) |
+
+Removed by the upgrade skill: `open-webui:v0.13.4` (2026-12-07), `qdrant:v1.20.0` and `searxng:2026.11.5-3e95f6cd2` (2026-12-08, along with their overdue rollback containers).
 
 ### 2026-11-16
 

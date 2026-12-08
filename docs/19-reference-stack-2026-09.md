@@ -1,25 +1,25 @@
 ---
 title: Mac Studio local inference reference stack (September 2026)
-updated_date: 2026-11-25
+updated_date: 2026-12-08
 status: current
 ---
 
 # Mac Studio local inference reference stack (September 2026)
 
-One Mac Studio M4 Max (36 GB unified memory) serving local models to a chat UI, an agent runtime, and the home LAN. Everything below was verified live on 2026-09-24/25, including a cold reboot. Versions and binds in the topology table are current as of 2026-11-16; see [November 2026 update](#november-2026-update-2026-11-02-to-2026-11-05) and [Maintenance 2026-11-16](#maintenance-2026-11-16).
+One Mac Studio M4 Max (36 GB unified memory) serving local models to a chat UI, an agent runtime, and the home LAN. Everything below was verified live on 2026-09-24/25, including a cold reboot. Versions and binds in the topology table are current as of 2026-12-08; see [November 2026 update](#november-2026-update-2026-11-02-to-2026-11-05), [Maintenance 2026-11-16](#maintenance-2026-11-16) and [Maintenance 2026-12-07](#maintenance-2026-12-07).
 
 ## Topology
 
 | Layer | Component | Version | Bind | Starts via | Self-heals |
 |---|---|---|---|---|---|
-| Inference | Ollama (brew) | 0.40.16 | `127.0.0.1:11434` + Tailscale Serve TCP `11434` (tailnet only) | `sh.brew.ollama` + `com.okh.ollama-env` LaunchAgents | launchd KeepAlive |
+| Inference | Ollama (brew) | 0.40.21 | `127.0.0.1:11434` + Tailscale Serve TCP `11434` (tailnet only) | `sh.brew.ollama` + `com.okh.ollama-env` LaunchAgents | launchd KeepAlive |
 | Inference | LM Studio (headless service) | 0.4.28 | `127.0.0.1:1234`, token required | Login item + "Enable Local LLM Service" | App service |
-| Chat UI | Open WebUI (Docker) | v0.13.5 | `127.0.0.1:3000` (Tailscale Serve `:8443`) | Docker Desktop autostart | `--restart always` |
-| Retrieval | Qdrant (Docker) | v1.20.2 (pinned tag) | `127.0.0.1:6333/6334` | Docker Desktop autostart | `--restart always` |
-| Search | SearXNG (Docker) | 2026.11.15 (pinned dated tag) | `127.0.0.1:8888` | Docker Desktop autostart | `--restart always` |
-| Agent | OpenClaw gateway ("Larry") | 2026.11.3 (auto-updates) | `127.0.0.1:18789` (Tailscale Serve `:443`) | `ai.openclaw.gateway` LaunchAgent | KeepAlive |
-| Network | Tailscale Standalone | 1.104.5 (self-updates; 1.104.7 available) | tailnet | Login item + VPN On Demand | `com.okh.tailscale-guard` LaunchAgent (every 60 s) |
-| Runtime | Docker Desktop / Node | 4.99.0 / 26.13.1 | n/a | Login item / brew | n/a |
+| Chat UI | Open WebUI (Docker) | v0.14.0 | `127.0.0.1:3000` (Tailscale Serve `:8443`) | Docker Desktop autostart | `--restart always` |
+| Retrieval | Qdrant (Docker) | v1.20.3 (pinned tag) | `127.0.0.1:6333/6334` | Docker Desktop autostart | `--restart always` |
+| Search | SearXNG (Docker) | 2026.12.6 (pinned dated tag) | `127.0.0.1:8888` | Docker Desktop autostart | `--restart always` |
+| Agent | OpenClaw gateway ("Larry") | 2026.11.12 (auto-updates; 2026.12.4 available) | `127.0.0.1:18789` (Tailscale Serve `:443`) | `ai.openclaw.gateway` LaunchAgent | KeepAlive |
+| Network | Tailscale Standalone | 1.104.5 (self-updates; 1.106.4 available) | tailnet | Login item + VPN On Demand | `com.okh.tailscale-guard` LaunchAgent (every 60 s) |
+| Runtime | Docker Desktop / Node | 4.99.0 (engine 29.10.1) / 26.13.1 | n/a; disk image on `OKH-Local` since 2026-12-07 | Login item / brew | n/a |
 
 ## Design decisions (and why)
 
@@ -186,6 +186,42 @@ Housekeeping: the retired rollback images (`open-webui:v0.12.5`, `qdrant:v1.19.1
 2026-11-17: Open WebUI v0.13.3 -> v0.13.4 (bug fixes, including Ollama tool-call turns and sub-agent hangs; no breaking changes). Healthy in 10 s, database copied first, the retired v0.13.0 rollback image deleted automatically.
 
 2026-11-25: Open WebUI v0.13.4 -> v0.13.5 (security fixes; stores each chat message as its own row, so the upgrade converts existing chat history). The migration moved the messages of 44 chats in about 10 seconds; database copied first, the retired v0.13.3 rollback image deleted automatically. The upgrade script now lives in an untracked `.okh-local/` folder of this clone (excluded through `.git/info/exclude`), because the old scripts folder under Downloads is gone. The same routine, generalized and stripped of machine details, is published as the [`okhp3-local-ai-stack-upgrade`](../skills/okhp3-local-ai-stack-upgrade/SKILL.md) skill.
+
+## Maintenance 2026-12-07
+
+First production run of the [`okhp3-local-ai-stack-upgrade`](../skills/okhp3-local-ai-stack-upgrade/SKILL.md) skill, plus two outages caused by a disk-cleanup script and the fixes that stop them coming back.
+
+**Open WebUI v0.13.5 -> v0.14.0: PASS.** `upgrade_container.sh` ran its dry-run gate, copied `webui.db` to `webui.db.pre-v0.14.0-<timestamp>` inside the volume, kept v0.13.5 as `open-webui-prev` (restart=no), started v0.14.0 and was healthy in about 10 seconds. Seven schema migrations ran on first start (details in doc 20). The retired v0.13.4 rollback image was pruned automatically, and both tailnet probes (Open WebUI `:8443`, OpenClaw `:443`) answered 200. Retire `open-webui-prev` after the 7-day soak (about 2026-12-14) with `prune_rollbacks.py --apply`.
+
+**Incident: AI stack down after a disk-cleanup run.** The first upgrade attempt stopped at its gate with "Docker is not running". Phase 3 of an earlier storage-offload script had quit Docker Desktop (taking Open WebUI, Qdrant and SearXNG with it) and LM Studio (taking the `:1234` service offline). Restarting Docker brought all three containers back healthy, and `lms server start` restored LM Studio (401 without a token, as designed). The script was patched: Docker and LM Studio are no longer on its quit list, it restarts both if they are down, its cleanup step calls `prune_rollbacks.py` instead of hard-coded `docker rm` lines, and its last step prints a loud `AI STACK NOT HEALTHY` banner if any of the five services fails a health check.
+
+**Docker disk image moved to the external volume.** Docker Desktop's disk image location (Settings > VM resources > Disk image location) now points at `/Volumes/OKH-Local/07_Local_LLMs/docker-desktop`. The 18 GB `Docker.raw` lives there, the old internal location is empty, and the internal disk has 188 GB free. Docker Desktop therefore needs `OKH-Local` mounted before it starts, the same dependency Ollama's model folder already has.
+
+**Stack check after the move: PASS on every health, exposure and remote check.** Versions found, and what happened next:
+
+| Component | Installed | Latest | Plan |
+|---|---|---|---|
+| Open WebUI | v0.14.0 | v0.14.0 | Current |
+| Ollama | 0.40.16 | 0.40.21 | brew upgrade; check models and tailnet access after |
+| Qdrant | v1.20.2 | v1.20.3 | Container clone with rollback; snapshot collections first |
+| SearXNG | 2026.11.15 | 2026.12.6 | Container clone with rollback |
+| OpenClaw | 2026.11.12 | 2026.12.4 | Its own auto-update; confirm Node requirement first (see 2026-11-02 incident) |
+| Tailscale | 1.104.5 | 1.106.4 | Self-updates; confirm it installed |
+| LM Studio, Docker Desktop | n/a | n/a | In-app updaters |
+
+**Follow-up maintenance 2026-12-08 00:45: PASS, about 2 minutes** (`okh-maint-20261208.command`).
+
+| Component | Before | After | Notes |
+|---|---|---|---|
+| Qdrant | v1.20.2 | v1.20.3 | Patch release (replica consistency, security and memory fixes, stricter validation; no storage-format change). No collections existed, so there was nothing to snapshot. Healthy at once |
+| SearXNG | 2026.11.15 | 2026.12.6 | Search answered 200, and Open WebUI reaches it through `host.docker.internal` |
+| Ollama | 0.40.16 | 0.40.21 | `brew upgrade` with `HOMEBREW_NO_INSTALL_CLEANUP=1`, so the 0.40.16 keg stays for rollback. Restarted through `~/.okh/bin/ollama-env.sh`, so the bind, flash attention and q8_0 KV cache carried over. API up in about 30 s; test generation OK; still loopback-only |
+
+Each container upgrade also retired its overdue November rollback and pruned that image, so `qdrant-prev` and `searxng-prev` are now the 2026-12-08 copies. Retire all three `-prev` containers after about 2026-12-14. OpenClaw (auto-update) and Tailscale (self-updates) were left to their own updaters.
+
+SearXNG logs 19 engines that can't register at startup (Adobe Stock, AOL, Presearch, Reddit, Wikipedia, Wikidata and others). That is not from this upgrade: the 2026.11.15 container logged the same 19 at every start. `settings.yml` is a full 280-engine copy rather than `use_default_settings`, so trimming those engines, or moving to `use_default_settings` with overrides, is a cleanup for later.
+
+Probe note: calling Ollama over the tailnet by its MagicDNS name returns **403**. That's Ollama's own Host-header guard (when bound to loopback it accepts only localhost-style or IP hosts), so the 403 proves the Tailscale Serve TCP path and Ollama are both up. Tailnet clients should call Ollama by the Mac's tailnet IP, which is how the laptop was verified on 2026-11-06.
 
 ## Operator scripts
 

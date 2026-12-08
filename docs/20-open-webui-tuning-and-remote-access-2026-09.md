@@ -1,6 +1,6 @@
 # 20 — Open WebUI tuning and cross-device access (2026-09-25)
 
-Scope: Open WebUI (Docker, `127.0.0.1:3000`) on the Mac Studio. Written against v0.11.4 (2026-09-25); upgrades through v0.13.5 are in [Upgrades and changes, November 2026](#upgrades-and-changes-november-2026). Companion to [19](19-reference-stack-2026-09.md). Tailnet names are redacted as `<host>.<tailnet>.ts.net`.
+Scope: Open WebUI (Docker, `127.0.0.1:3000`) on the Mac Studio. Written against v0.11.4 (2026-09-25); upgrades through v0.14.0 are in [Upgrades and changes, November 2026](#upgrades-and-changes-november-2026). Companion to [19](19-reference-stack-2026-09.md). Tailnet names are redacted as `<host>.<tailnet>.ts.net`.
 
 ## Decision: one tailnet HTTPS URL for every device
 
@@ -98,6 +98,7 @@ Lesson: the `config.value` column has NUMERIC affinity, so numeric settings are 
 | 2026-11-16 | v0.13.0 | v0.13.3 | v0.13.1 security fixes and schema migrations; v0.13.2/v0.13.3 bug fixes. Healthy in 16 s, no logouts; the retired v0.12.5 rollback image was deleted automatically |
 | 2026-11-17 | v0.13.3 | v0.13.4 | Bug fixes (Ollama OpenAI-compatible tool-call turns, final answers after tool loops, sub-agent hangs, MCP OAuth refresh). Healthy in 10 s |
 | 2026-11-25 | v0.13.4 | v0.13.5 | Security fixes. Chat history moves into one `chat_message` row per message (44 chats converted in ~10 s); Terminals are renamed Machines; tags move to a `resource_tag` table. Healthy in 10 s |
+| 2026-12-07 | v0.13.5 | v0.14.0 | Seven schema migrations (see below). First run of the published upgrade skill: database copied first, healthy in ~10 s, both tailnet probes 200, retired v0.13.4 image pruned |
 
 Check for new releases with the GitHub API (`/repos/open-webui/open-webui/releases/latest`), not the releases web page: on 2026-11-02 the HTML page was stale and showed an older release as the latest.
 
@@ -121,6 +122,21 @@ Since 2026-11-02 the container publishes `127.0.0.1:3000` only (it was on all in
 - With Tool Search on, the model no longer sees a list of the hidden tools; it finds them only by searching.
 - Tool Call Labels (Admin Settings > Interface or `ENABLE_TOOL_CALL_LABELS`, off by default) adds short descriptions of what each tool call is doing.
 - Tool chats are cheaper: citation instructions, memory recall, the skills list and attached knowledge are no longer rewritten into the prompt on every tool round.
+
+### Schema changes in v0.14.0
+
+The v0.14.0 container ran seven database migrations on first start. Read them as a map of what moved, and as the reason to keep the pre-upgrade `webui.db` copy until the soak period ends:
+
+- automations gain an expiry (`expires_at`);
+- notification event names are renamed;
+- new team tables;
+- chat tasks are renamed to todos, and a separate tasks table is added;
+- calendar events gain an alert time (`alert_at`);
+- **API keys are now stored hashed.** Existing keys were converted in place. Treat a key as show-once: save it where the client keeps its secret when you create it, because the database no longer holds a readable copy.
+
+Settings renamed in v0.14.0 (the old names still work, per the release notes): `TASK_MODEL` is now `SYSTEM_MODEL`, and `RAG_*` settings split into `EMBEDDING_*` and `RETRIEVAL_*`. The release notes also list security fixes whose advisories were still pending CVE numbers at upgrade time.
+
+Checked after this upgrade: older chats (history converted in v0.13.5) open without errors (2026-12-08). Still to do by hand: run one chat against an LM Studio model through the `lmstudio.` connection. LM Studio was down from the evening of 2026-12-07 until 00:15 on 2026-12-08, so Open WebUI logged connection errors to `host.docker.internal:1234` during that window.
 
 ### Sub-agent limits
 
