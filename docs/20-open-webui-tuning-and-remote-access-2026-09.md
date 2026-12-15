@@ -164,10 +164,10 @@ Design (revised 2026-09-25: quality over quantity):
 
 ## Sources
 
-- Open WebUI performance guide: https://docs.openwebui.com/troubleshooting/performance/
+- Open WebUI performance guide: https://docs.openwebui.com/getting-started/advanced-topics/performance-tuning/
 - Open WebUI hardening: https://docs.openwebui.com/getting-started/advanced-topics/hardening/
 - Open WebUI env configuration (PersistentConfig): https://docs.openwebui.com/reference/env-configuration/
-- Open WebUI connection errors (CORS and websockets): https://docs.openwebui.com/troubleshooting/connection-error/
+- Open WebUI connection errors (CORS and websockets): https://docs.openwebui.com/troubleshooting/broken-page-or-replies/
 - Open WebUI v0.11.4 source: `backend/start.sh`, `backend/open_webui/config.py`, `backend/open_webui/models/config.py`
 - Sub-path limitation: https://github.com/open-webui/open-webui/issues/17257
 - Tailscale Serve CLI: https://tailscale.com/docs/reference/tailscale-cli/serve
