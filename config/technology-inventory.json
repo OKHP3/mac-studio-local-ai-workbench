@@ -2278,10 +2278,10 @@
         "title": "Vendored Agent Skills release metadata"
       },
       "evidence": [
-        ".agents/skills/okhp3-as-is-process-capture/package.json",
+        ".agents/skills/README.md",
         "skills/okhp3-skill-promotion/SKILL.md"
       ],
-      "notes": "Private @bp-skill packages record 0.1.0 and Node's built-in tests. Python support uses the standard library; package examples in SKILL.md are not application dependencies."
+      "notes": "Copies under .agents/skills were retired 2026-12-25 in favor of OKHP3/skillz. Only the two packages in skills/ remain, and their Python support uses the standard library."
     },
     {
       "id": "npm-vitejs-plugin-react",
