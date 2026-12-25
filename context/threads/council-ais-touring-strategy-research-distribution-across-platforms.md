@@ -53,7 +53,7 @@ The supplied material then shows this strategy in action as a research fan-out. 
 
 A Claude capture, in a conversation titled "Claude-to-M365--Token-Aware-Multi-Tool-AI-Prod," begins a prompt: "You are a technical research analyst executing a comprehensive deep-dive research project. This is not a summary task." A closely related, more complete prompt fragment establishes the canonical framing used across these dispatches: "You are a citation-first technical research analyst executing a comprehensive deep-dive research project. Your primary advantage over other research tools is live web access and verifiable source attribution. Every claim in this document must be traceable to a specific source URL. Inferred [conclusions must be labeled as such]," before the pasted text is again cut off. This citation-first framing is the throughline across the Council of AIs research dispatches: every research agent, regardless of platform, is instructed to ground claims in verifiable, linkable sources rather than produce an ungrounded synthesis.
 
-The attached "Content" inventory lists six deliverable documents, each apparently a completed output of this research fan-out, named by originating-and-destination platform pair and all sharing the title "Token-Aware Multi-Tool AI Production Workflow": ChatGPT-to-Copilot (docx), ChatGPT-to-M365 (docx), ChatGPT-to-Perplexity (md), Claude-to-Copilot (docx), Claude-to-M365 (docx), and Claude-to-Perplexity (md). This naming convention indicates the user used two "framing" models (ChatGPT and Claude) to each produce a tailored research prompt for three "researcher" destinations (GitHub Copilot, Microsoft 365 Copilot, and Perplexity), a deliberate 2-by-3 cross-validation design for the same underlying research question. Two further attachments in the same list, a macOS `sysdiagnose` tarball dated 2026-05-07 and an `OverKill-Hill.code-workspace` file (listed twice), appear unrelated to the research fan-out itself and are more likely incidental attachments carried over from the same broader Claude project.
+The attached "Content" inventory lists six deliverable documents, each apparently a completed output of this research fan-out, named by originating-and-destination platform pair and all sharing the title "Token-Aware Multi-Tool AI Production Workflow": ChatGPT-to-Copilot (docx), ChatGPT-to-M365 (docx), ChatGPT-to-Perplexity (md), Claude-to-Copilot (docx), Claude-to-M365 (docx), and Claude-to-Perplexity (md). This naming convention indicates the user used two "framing" models (ChatGPT and Claude) to each produce a tailored research prompt for three "researcher" destinations (Microsoft Copilot (inferred from the filename), Microsoft 365 Copilot, and Perplexity), a deliberate 2-by-3 cross-validation design for the same underlying research question. Two further attachments in the same list, a macOS `sysdiagnose` tarball dated 2026-05-07 and an `OverKill-Hill.code-workspace` file (listed twice), appear unrelated to the research fan-out itself and are more likely incidental attachments carried over from the same broader Claude project.
 
 ## Turn ledger
 
@@ -95,7 +95,7 @@ The attached "Content" inventory lists six deliverable documents, each apparentl
 |---|---|---|---|
 | Purpose | Validate a 2026 personal AI production workflow's architecture, economics, and implementation by dispatching the same research question, framed with citation-first rigor, across multiple AI platforms for cross-validation. | stated | T001, T002, T007 |
 | Context and constraints | Primary tools: Claude, ChatGPT, Notion, Replit, GitHub, GitHub Copilot. Secondary tools: Perplexity, Microsoft Office, and the free/Bing-style Microsoft Copilot, explicitly distinguished from paid Microsoft 365 Copilot. | stated | T001 |
-| Reasoning and alternatives | Use two framing models (ChatGPT, Claude) to each author a tailored prompt for three researcher destinations (GitHub Copilot, Microsoft 365 Copilot, Perplexity), producing six paired deliverables under one shared title for cross-validation. | inferred | E008 |
+| Reasoning and alternatives | Use two framing models (ChatGPT, Claude) to each author a tailored prompt for three researcher destinations (Microsoft Copilot (inferred from the filename), Microsoft 365 Copilot, Perplexity), producing six paired deliverables under one shared title for cross-validation. | inferred | E008 |
 | Decisions and outcomes | The citation-first prompt template, requiring every claim to trace to a source URL and inferred conclusions to be labeled, was adopted as the shared research standard across platforms. | stated | T007 |
 | Reusable assets | The primary/secondary tool taxonomy and the opening of the citation-first prompt template are retained verbatim for reuse in future research dispatches. | stated | T001, T007 |
 | Limits | The full text of all four prompt captures and the actual content and findings of the six deliverable documents are not available in this extract. | unknown | E002, E004, E006, E007, E008 |
@@ -116,7 +116,7 @@ Rather than accept a free-form research answer from any platform, the user stand
 
 ### 4. Fan the same research question out across a 2-by-3 platform matrix
 
-Two framing models (ChatGPT, Claude) each produced a tailored prompt for three destinations (GitHub Copilot, Microsoft 365 Copilot, Perplexity), yielding six titled deliverables. This design allows the user to compare how differently each platform, and each framing model's prompt, answers the same underlying question about the validity, architecture, and economics of a multi-tool AI production workflow.
+Two framing models (ChatGPT, Claude) each produced a tailored prompt for three destinations (Microsoft Copilot (inferred from the filename), Microsoft 365 Copilot, Perplexity), yielding six titled deliverables. This design allows the user to compare how differently each platform, and each framing model's prompt, answers the same underlying question about the validity, architecture, and economics of a multi-tool AI production workflow.
 
 ## Actionable handoff
 
@@ -145,10 +145,10 @@ Two framing models (ChatGPT, Claude) each produced a tailored prompt for three d
 
 | Framing model | Destination researcher | File | Format |
 |---|---|---|---|
-| ChatGPT | GitHub Copilot | ChatGPT-to-Copilot--Token-Aware-Multi-Tool-AI-Production-Workflow | docx |
+| ChatGPT | Microsoft Copilot (free tier, inferred from the filename) | ChatGPT-to-Copilot--Token-Aware-Multi-Tool-AI-Production-Workflow | docx |
 | ChatGPT | Microsoft 365 Copilot | ChatGPT-to-M365--Token-Aware-M | docx |
 | ChatGPT | Perplexity | ChatGPT-to-Perplexity--Token-Aware-Multi-Tool-AI-Production-Workflow | md |
-| Claude | GitHub Copilot | Claude-to-Copilot--Token-Aware-Multi-Tool-AI-Production-Workflow | docx |
+| Claude | Microsoft Copilot (free tier, inferred from the filename) | Claude-to-Copilot--Token-Aware-Multi-Tool-AI-Production-Workflow | docx |
 | Claude | Microsoft 365 Copilot | Claude-to-M365--Token-Aware-Mu | docx |
 | Claude | Perplexity | Claude-to-Perplexity--Token-Aware-Multi-Tool-AI-Production-Workflow | md |
 
@@ -159,6 +159,7 @@ Two framing models (ChatGPT, Claude) each produced a tailored prompt for three d
 - What is the complete text of the Microsoft Copilot Researcher prompt (E004) and the Claude-authored M365 research-analyst prompt (T006)? Both truncated at the source.
 - What other work happens in the "Email Action Items — Week of March 10-24, 2026" ChatGPT chat (E005)? Only its title is known; it appears unrelated to the Council of AIs research project but shares the account.
 - What are the `sysdiagnose` tarball and `OverKill-Hill.code-workspace` file (E009) actually for, and are they relevant to this research thread or simply incidental attachments? Unknown.
+- Confirm which Copilot product the two "...-to-Copilot" deliverables targeted. The filenames say only "Copilot". An earlier version of this extract read it as GitHub Copilot without evidence.
 
 ## Rehydration test
 
