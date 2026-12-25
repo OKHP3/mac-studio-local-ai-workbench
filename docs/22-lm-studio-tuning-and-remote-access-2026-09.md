@@ -2,6 +2,30 @@
 
 Scope: LM Studio 0.4.25 (Build 1) on the Mac Studio M4 Max, 36 GB unified memory (LM Studio reports 28.08 GB usable as GPU memory). Companion to [19](19-reference-stack-2026-09.md) and [20](20-open-webui-tuning-and-remote-access-2026-09.md). Tailnet names are redacted as `<host>.<tailnet>.ts.net`.
 
+## Update 2026-12-22: LM Studio 0.4.32 and Bionic 1.2.7 configured
+
+Supersedes the September audit, override table and memory note below where they differ. Set in the apps and read back afterward.
+
+| App | Setting | Now |
+|---|---|---|
+| LM Studio | Default context length | 32768 (was Model maximum) |
+| LM Studio | Bypass memory load warnings | Requires holding Alt/Option (was No restriction) |
+| LM Studio | lfm2-24b-a2b context | 65536 override |
+| LM Studio | LM Link preferred device | Cleared; it pointed at an offline entry that matches Bionic's device name on this Mac |
+| LM Studio | Server | Verified unchanged: token required, LAN off, per-request MCPs off, CORS off, JIT on, 15 min TTL, one JIT model |
+| Bionic | Root model | Local Gemma 4 26B A4B QAT (was none; the cloud list is mostly models outside the lab's origin rule) |
+| Bionic | Exploration agents | Off, to avoid parallel helpers on one local model |
+| Bionic | Command approvals | Ask every time (was Auto Review) |
+| Bionic | Skills from other apps, MCP servers | Off for now, see Skills below / none |
+
+- Test: Bionic answered a prompt on local Gemma with the 32768 limit. Bionic's own prompt uses about 6.5K tokens.
+- Library: LFM2-24B-A2B (13.4 GB), LFM2.5-1.2B, Gemma 4 26B. LFM2-24B lost its fallback role when OpenClaw moved to Muse Glimmer 1.5 on 2026-12-21.
+- Muse stays in Ollama only. Bionic's documented model sources are LM Studio local models, LM Link and LM Studio's cloud, so using Muse there would need a second copy of the weights.
+- Muse (about 19 GB loaded) and Gemma (about 16 GB) do not fit together in the 28 GB GPU limit. Use Bionic when the agents are idle.
+- Skills (owner decision, 2026-12-22): `OKHP3/skillz` is the one skills repository for every agent, local or cloud. Agents read from it and contribute back through a reviewed pull request; none keeps its own collection. On this Mac it went live that night: a read-only copy of `main`, with 14 shared skills linked into `~/.agents/skills` for OpenClaw, Hermes and Codex. Bionic is not on it yet. On 2026-12-22, before that folder was set up, its Skills page offered only `~/.codex/skills` and `~/.copilot/skills`; whether it reads the shared folder is untested. This replaces the advice under Skills below to point Bionic at a synced folder of about 30 skills.
+- Inferred, not tested: Bionic seems to keep its own LM Link identity, which would explain one Mac appearing twice in the device list. Ollama and LM Studio do not coordinate memory, so the Strict guardrail is the expected backstop when both try to load a large model.
+- Open: Bionic's Remote Machines page reports "Installation needs repair" (device network software missing) although 1.2.7 is the newest version. Local use is unaffected.
+
 ## Audit: what is set today (read from the app, 2026-09-25 ~20:40 CT)
 
 | Area | Setting | Current | Target | Why |
