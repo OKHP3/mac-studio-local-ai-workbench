@@ -147,7 +147,7 @@ Recovery starts with the [manifests](manifests/), [sanitized configuration examp
 | [`src/`](src/) · [`public/`](public/) | Static documentation viewer and branding assets |
 | [`manifests/`](manifests/) · [`config/`](config/) | Package and model inventories, sanitized examples, technology tracking inputs |
 | [`scripts/`](scripts/) · [`tests/`](tests/) | Maintenance, recovery, and validation |
-| [`skills/`](skills/) · [`.agents/skills/`](.agents/skills/) | Published Agent Skills and their editable sources |
+| [`skills/`](skills/) | Agent Skills published from this repository; all others come from [OKHP3/skillz](https://github.com/OKHP3/skillz) |
 | [`reports/`](reports/) · [`templates/`](templates/) | Evidence reports and reusable working documents |
 | [`mac-studio-setup/`](mac-studio-setup/) | Preserved baseline snapshot |
 | [`context/threads/`](context/threads/) | Sanitized continuity extracts |
