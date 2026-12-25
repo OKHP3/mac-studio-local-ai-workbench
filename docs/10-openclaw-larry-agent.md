@@ -196,6 +196,21 @@ Replit (most expensive)
 | `~/Library/LaunchAgents/ai.openclaw.gateway.plist` | LaunchAgent |
 | `~/searxng/config/settings.yml` | SearXNG config |
 
+Since September 2026, `npm`, `tools`, `cache` and `tmp` under `~/.openclaw/` are links into `07_Local_LLMs/openclaw/` on the external `OKH-Local` volume. Config, workspace and live state stay on the internal drive, so the volume must be mounted for OpenClaw to reach its packages and tools. Keep the `cache` link relative, because an absolute link broke `openclaw backup`.
+
+## Troubleshooting
+
+### Control UI says "Authenticated profile verification is unavailable"
+
+If the gateway is healthy but the Control UI rejects every request almost instantly, check secrets before anything else. OpenClaw resolves SecretRefs at startup and reload and keeps the result in memory, so a secrets command that works in your terminal does not prove the running gateway has the value. See the OpenClaw docs on the [secrets runtime model](https://docs.openclaw.ai/gateway/secrets/runtime-model).
+
+1. Save the current log.
+2. Run your secret resolver by hand and print only success or failure, never the value.
+3. If it succeeds, run `openclaw secrets reload` and reload the Control UI.
+4. If the error remains, restart the gateway.
+
+Seen once on 2026.9.6 (September 2026). The cause was inferred, and `secrets reload` was not tried at the time.
+
 ---
 
 ## Security posture
