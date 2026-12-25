@@ -54,7 +54,7 @@ Do not commit:
 - generated runtime output, local logs, or machine backups
 - changes to application code in related repositories
 
-The root `AGENTS.md` is the canonical project guide. `CLAUDE.md` is intentionally a short pointer to this file. The `.agents/skills/` tree contains vendored agent skills and is not project application code. Do not modify it unless the task explicitly concerns those skills.
+The root `AGENTS.md` is the canonical project guide. `CLAUDE.md` is intentionally a short pointer to this file. `OKHP3/skillz` is the one skills source for every agent. `.agents/skills/` holds only a README that explains how to copy a skill in for local use; do not commit skill copies there.
 
 ## Repository map
 
@@ -74,11 +74,11 @@ The root `AGENTS.md` is the canonical project guide. `CLAUDE.md` is intentionall
 - `config/technology-inventory.json`, `reports/technology-update-report.md`, and `docs/15-technology-version-management.md`: source-backed inventory, reviewed comparison and adoption policy. Scheduled results are Actions artifacts; recorded host versions are not live telemetry.
 - `scripts/check_technology_updates.py`, `scripts/capture_technology_versions.py`, and `tests/`: release monitoring, a read-only Mac version collector, and standard-library behavioral tests.
 - `.github/`: release monitoring and validation workflows plus Dependabot action updates.
-- `.agents/skills/`: checked-in agent skill assets seeded in June 2026.
+- `.agents/skills/`: pointer to `OKHP3/skillz`. The June 2026 copies were retired on 2026-12-25.
 
 ## Technology and architecture
 
-The artifact sources are primarily Markdown, shell, Python maintenance scripts, plain-text manifests, JSON, Mermaid and YAML. The static documentation viewer uses React, Vite, and a checked-in npm lockfile; Playwright covers its desktop and mobile routes. Markdown remains the documentation source of truth. Technology monitoring uses Python's standard library and unittest. Vendored skills may have their own support manifests and JavaScript modules; those are separate from viewer dependencies.
+The artifact sources are primarily Markdown, shell, Python maintenance scripts, plain-text manifests, JSON, Mermaid and YAML. The static documentation viewer uses React, Vite, and a checked-in npm lockfile; Playwright covers its desktop and mobile routes. Markdown remains the documentation source of truth. Technology monitoring uses Python's standard library and unittest. The packages in `skills/` carry their own scripts and tests; those are separate from viewer dependencies.
 
 The documented host architecture is:
 
