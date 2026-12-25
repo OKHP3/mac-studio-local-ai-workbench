@@ -39,7 +39,7 @@ A hosting service may keep serving old commits by direct ID after a rewrite. Ask
 
 ## Screen content before it is published
 
-Suggested by the assistant, pending the owner's review.
+Suggested by the assistant and accepted by the owner on December 25, 2026.
 
 | Safe to publish | Keep out |
 |---|---|
