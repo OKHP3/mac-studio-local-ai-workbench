@@ -23,7 +23,7 @@ https://<host>.<tailnet>.ts.net:8443   ->  http://127.0.0.1:3000
 | LAN IP `http://<MAC_LAN_IP>:3000` | No | No | None | Rejected: DHCP drift already bit this stack, no secure context |
 | Caddy front door with local subdomains | LAN only | Needs internal CA on every device | High | Parked (see `local-web-portal-https.md`) |
 
-Script: `~/Downloads/files/okh-openwebui-tailscale.sh` (apply) / `--off` (revert). It verifies `/health` over the tailnet and confirms the OpenClaw root still answers.
+Script (September, no longer kept on the host): `okh-openwebui-tailscale.sh` (apply) / `--off` (revert). It verified `/health` over the tailnet and confirmed the OpenClaw root still answers.
 
 ## Finding: every container recreate logs out all devices
 
@@ -151,16 +151,18 @@ The release notes say v0.13.0 removes the sub-agent limits by default. That appl
 
 The `config` table has columns `key`, `value`, `updated_at`. Edit it only with the container stopped (Python inside the Open WebUI image, against the volume), after copying `webui.db`.
 
-## Agent skills (OKHP3/skillz -> Open WebUI native Skills)
+## Model and agent skills (revised 2026-12-22)
 
-Open WebUI v0.11 has first-class Skills (`skill` table, Workspace > Skills). With native function calling (the default) every **active** skill is listed by id, name and description in an `<available_skills>` block appended to the system prompt, and the model pulls the full body on demand with the built-in `view_skill` tool. Typing `$` in the chat box picks a skill and injects its full content directly. Inactive skills are invisible to both paths until toggled on.
+STATUS: applied on the host 2026-12-23 (v0.14.0) after a rehearsal on the real v0.14.0 and v0.14.3 images with a stand-in for Ollama. The run set the default model, a 65536 context, thinking `high` and the 11 skills. A skills refresh on 2026-12-24 updated two of them. Not checked yet: which skills the model picks in real chats, and the contribute-back path on the live host.
 
-Design (revised 2026-09-25: quality over quantity):
-- New `openwebui` host family in OKHP3/skillz (branch `feat/openwebui-family`): `okhp3-openwebui-research-brief`, `-decision-memo`, `-draft-critique`, `-capture-note` (Open WebUI Notes via `write_note`), `-model-compare`. Written for Open WebUI built-in tools and 20B local models; validated with agentskills `skills-ref` and the repo's catalog-integrity suite.
-- `openwebui/FAMILY.md` declares the loadout between `OPENWEBUI_LOADOUT` markers: the 5 native skills plus 7 portable ones (evidence-standard, session-handoff, linkedin voice/post/comment, mermaid core/repair). ~1.2k manifest tokens per prompt.
-- Copilot Cowork skills were rejected for this host: their contract returns `NOT SUPPORTED` on mobile, the main Open WebUI surface.
-- `okh-openwebui-skills-sync.sh` imports only the loadout (all active) and deactivates any other skillz skill already in Open WebUI. `SKILLZ_SOURCE`/`SKILLZ_REF` select the clone and branch; default GitHub `main`.
-- Scripts are listed as reference only (no terminal). Evals, agent metadata, and benchmarks are not inlined.
+Open WebUI follows the same two sources as OpenClaw and Hermes: the operator's `current-model` setting for the main model, and the shared read-only copy of OKHP3/skillz for skills. It keeps no separate skills collection.
+
+- **Model:** default becomes `muse-glimmer-1.5-64k` with `num_ctx` 65536. The site-wide default of 32768 would otherwise make Ollama reload the model at a different size each time an agent and a chat alternate. The thinking setting is tested against the model instead of assumed.
+- **Skills:** 11 skills that work in a chat without a terminal, listed in `skillz-openwebui.txt` (about 1.4k tokens a message). v0.14 stores a skill as files with version history, so reference files are kept as files and read on demand. The September importer, which wrote one text column, must not be used.
+- **Contributing back:** a skill written or edited inside Open WebUI is copied to the drafts folder for a reviewed pull request, then the library version is restored.
+- **Retired:** the September `openwebui` family (branch `feat/openwebui-family`) was never published. Its capture skill calls `write_note`, which v0.14 no longer has, and its research and critique skills overlap `okhp3-source-backed-research` and `okhp3-critical-review-mode`.
+- **Reasoning and mistakes:** [thread extract](../context/threads/open-webui-tuning-access-and-skills-2026-09-to-12.md).
+- **Reranker:** `ibm-granite/granite-embedding-reranker-english-r2` since 2026-12-21 (replaced `BAAI/bge-reranker-v2-m3` under the model origin policy).
 
 ## Sources
 
