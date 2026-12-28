@@ -24,13 +24,13 @@
   "author": "OverKill Hill P3",
   "license": "MIT",
   "dependencies": {
-    "@vitejs/plugin-react": "^6.3.1",
-    "lucide-react": "^1.94.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1"
