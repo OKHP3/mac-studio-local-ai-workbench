@@ -22,6 +22,10 @@ Part of **SHOAL / Workbench**, by [OverKill Hill P³](https://overkillhill.com/)
 
 The public site tells the build story. The React/Vite viewer in this repository presents 27 selected Markdown documents. It is a documentation interface; it does not control the Mac or report live host health.
 
+## Where this fits
+
+This repository records one Mac Studio. [SHOAL](https://github.com/OKHP3/shoal-ai-server) holds the general pattern, and [Infusing a Soul](https://github.com/OKHP3/infusing-a-soul) covers the voice and identity of the agents. A new local AI idea that isn't about this machine starts in SHOAL.
+
 ## Start exploring
 
 | If you want to… | Start here |
