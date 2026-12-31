@@ -4,7 +4,7 @@
 
 [![Local AI. Built to hold. A Mac Studio on a copper-lit technical workbench.](./public/workbench-social-preview.jpg)](https://overkillhill.com/projects/mac-studio-local-ai-workbench/)
 
-**[Explore the public project](https://overkillhill.com/projects/mac-studio-local-ai-workbench/)** · **[Read the September stack record](docs/19-reference-stack-2026-09.md)** · **[Run the documentation viewer](#run-the-documentation-viewer)**
+**[Explore the public project](https://overkillhill.com/projects/mac-studio-local-ai-workbench/)** · **[Read the December stack record](docs/23-reference-stack-2026-12.md)** · **[Run the documentation viewer](#run-the-documentation-viewer)**
 
 Local AI. Built to hold.
 
@@ -15,7 +15,7 @@ Part of **SHOAL / Workbench**, by [OverKill Hill P³](https://overkillhill.com/)
 ## Inside the workbench
 
 - **Inference with a purpose.** Ollama serves local models to chat and agents. LM Studio provides a separate model workspace, with direct `mlx-lm` experiments documented alongside it.
-- **Two ways to work.** Open WebUI is the conversational front door. OpenClaw, running as Larry, supplies the background agent layer. SearXNG provides local search infrastructure.
+- **Two ways to work.** Open WebUI is the conversational front door. OpenClaw, running as Larry, supplies the background agent layer, and Hermes Agent works alongside it. SearXNG provides local search infrastructure.
 - **Storage with a plan.** Model files and caches live on external NVMe storage, with documented layouts, manifests, and recovery assets. The recorded machine has 36 GB of unified memory, so model size and context budgets matter.
 - **Results you can inspect.** Fixed benchmark prompts, recorded outputs, architecture diagrams, and dated operating notes make the decisions traceable.
 - **Maintenance that leaves a record.** Weekly release monitoring, read-only version capture, and validation checks support deliberate upgrades and rollback planning.
@@ -31,6 +31,7 @@ This repository records one Mac Studio. [SHOAL](https://github.com/OKHP3/shoal-a
 | If you want to… | Start here |
 |---|---|
 | See the build story | [Public project page](https://overkillhill.com/projects/mac-studio-local-ai-workbench/) · [Build journey](docs/01-build-journey.md) |
+| Understand the current setup | [Reference stack, December 2026](docs/23-reference-stack-2026-12.md) |
 | Understand the recorded September setup | [Reference stack, September 25, 2026](docs/19-reference-stack-2026-09.md) |
 | Follow the system design | [Architecture diagrams](docs/12-architecture-diagrams.md) · [Storage architecture](docs/02-storage-architecture.md) |
 | Compare model behavior | [Benchmark results](docs/05-benchmark-results.md) · [Benchmark prompts](benchmarks/smoke-test-prompts.md) · [Model inventory](docs/04-model-inventory.md) |
@@ -40,7 +41,7 @@ This repository records one Mac Studio. [SHOAL](https://github.com/OKHP3/shoal-a
 
 ## What the evidence says
 
-Reviewed against repository records on **September 27, 2026**. These are dated observations, not a fresh audit of the workstation.
+Reviewed against repository records on **December 30, 2026**. These are dated observations, not a fresh audit of the workstation.
 
 | Milestone | Recorded result |
 |---|---|
@@ -48,6 +49,7 @@ Reviewed against repository records on **September 27, 2026**. These are dated o
 | **May 30, 2026: strict benchmark** | Six Ollama models, five prompts each. `gemma3:12b` and `gemma3:27b` scored 5/5. No outright failures across the six models; formatting issues remained in other outputs. [Results and scoring](docs/05-benchmark-results.md) |
 | **September 24–25, 2026: reference stack** | The record reports services recovering after a cold reboot and login, cited web-search responses, and local memory embeddings. It records `gpt-oss:20b` as Larry's primary model, superseding the May selection. [Evidence and known limits](docs/19-reference-stack-2026-09.md) |
 | **September 26, 2026: documentation viewer** | The recovered viewer renders the public Markdown collection, with desktop and mobile smoke coverage. [Published document catalog](src/docsCatalog.js) · [Browser checks](tests/pages-smoke.spec.js) |
+| **December 2026: one model, one skills source** | Muse Glimmer 1.5 became the main local model for Open WebUI, OpenClaw and Hermes, fed by the shared skills library. It superseded `gpt-oss:20b`. [December reference stack](docs/23-reference-stack-2026-12.md) |
 | **Still open** | Qdrant is documented as running. End-to-end RAG ingestion, retrieval, and citation remain unverified; the local portal remains planned. [Readiness assessment](reports/openclaw-related-runtime-readiness-audit-2026-08-02.md) · [Portal plan](docs/local-web-portal-https.md) |
 
 A five-prompt benchmark is evidence about those prompts. A running service is evidence about that service. Neither settles every question about the system.
@@ -59,14 +61,14 @@ Mac Studio M4 Max + external NVMe storage
   |
   +-- Inference       Ollama / LM Studio / direct mlx-lm
   +-- Conversation    Open WebUI
-  +-- Agent           OpenClaw / Larry
+  +-- Agents          OpenClaw / Larry, Hermes Agent
   +-- Search          SearXNG
   +-- Vector storage  Qdrant (documented running)
   |                   End-to-end RAG remains unverified
   +-- Operations      Manifests, benchmarks, checks, recovery records
 ```
 
-The [September reference stack](docs/19-reference-stack-2026-09.md) explains model roles, memory limits, startup behavior, and access boundaries. The [storage guide](docs/02-storage-architecture.md) explains the external-volume layout. For portable examples, use `/Volumes/<external-ai-volume>/07_Local_LLMs/` and adapt it to your own machine.
+The [December reference stack](docs/23-reference-stack-2026-12.md) lists current services and routing. The [September reference stack](docs/19-reference-stack-2026-09.md) explains model roles, memory limits, startup behavior, and access boundaries. The [storage guide](docs/02-storage-architecture.md) explains the external-volume layout. For portable examples, use `/Volumes/<external-ai-volume>/07_Local_LLMs/` and adapt it to your own machine.
 
 ## Run the documentation viewer
 

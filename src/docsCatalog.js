@@ -11,6 +11,7 @@ const publicDocuments = [
   { file: "02-storage-architecture.md", slug: "storage-architecture", title: "Storage architecture", group: "Architecture", summary: "External volumes, model storage, caches, and recovery boundaries." },
   { file: "03-toolchain.md", slug: "toolchain", title: "Toolchain", group: "Architecture", summary: "The software layers and the role each one serves." },
   { file: "04-model-inventory.md", slug: "model-inventory", title: "Model inventory", group: "Architecture", summary: "Available local models and their intended roles." },
+  { file: "23-reference-stack-2026-12.md", slug: "reference-stack-2026-12", title: "December reference stack", group: "Architecture", summary: "Current services, model routing, shared skills, and open items." },
   { file: "12-architecture-diagrams.md", slug: "architecture-diagrams", title: "Architecture diagrams", group: "Architecture", summary: "System maps for storage, inference, interfaces, and agents." },
   { file: "diagram-architecture.md", slug: "system-architecture-diagram", title: "System architecture diagram", group: "Architecture", summary: "The canonical C4-style structural view and its Mermaid source." },
   { file: "diagram-flowchart.md", slug: "system-flowchart", title: "System flowchart", group: "Architecture", summary: "The canonical work-routing flowchart and its Mermaid source." },
