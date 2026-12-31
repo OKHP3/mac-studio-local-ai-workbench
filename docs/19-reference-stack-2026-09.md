@@ -1,10 +1,12 @@
 ---
 title: Mac Studio local inference reference stack (September 2026)
 updated_date: 2026-12-08
-status: current
+status: superseded by 23-reference-stack-2026-12.md
 ---
 
 # Mac Studio local inference reference stack (September 2026)
+
+> **Historical record.** The [December reference stack](23-reference-stack-2026-12.md) is the current summary.
 
 One Mac Studio M4 Max (36 GB unified memory) serving local models to a chat UI, an agent runtime, and the home LAN. Everything below was verified live on 2026-09-24/25, including a cold reboot. Versions and binds in the topology table are current as of 2026-12-08; see [November 2026 update](#november-2026-update-2026-11-02-to-2026-11-05), [Maintenance 2026-11-16](#maintenance-2026-11-16) and [Maintenance 2026-12-07](#maintenance-2026-12-07).
 

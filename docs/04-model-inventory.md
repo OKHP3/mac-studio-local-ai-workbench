@@ -11,6 +11,8 @@ status: "expanded"
 
 ## Last updated: 2026-05-29
 
+> **Historical inventory.** The tables and routing rules below record May 2026. For the models and routing in use now, see the [December reference stack](23-reference-stack-2026-12.md).
+
 Total: **29 models across 3 runtimes, ~272GB on disk**
 
 ---
