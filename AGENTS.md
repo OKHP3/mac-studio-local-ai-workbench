@@ -15,7 +15,7 @@ This repository is the sanitized, durable artifact layer for a Mac Studio M4 Max
 ### Confirmed
 
 - The baseline build, storage normalization, initial benchmark, operational hardening, and local archive were completed in May 2026.
-- OpenClaw, with the local agent named Larry, was documented as operational on 2026-05-28. The May record lists `gemma3:27b`. The [September reference stack](docs/19-reference-stack-2026-09.md) records a switch to `gpt-oss:20b`.
+- OpenClaw, with the local agent named Larry, was documented as operational on 2026-05-28. The May record lists `gemma3:27b`. The [September reference stack](docs/19-reference-stack-2026-09.md) records a switch to `gpt-oss:20b`. The [December reference stack](docs/23-reference-stack-2026-12.md) is the current summary: `muse-glimmer-1.5-64k` is the main model for Open WebUI, OpenClaw and Hermes Agent.
 - The strict six-model Ollama benchmark was completed on 2026-05-30. `gemma3:12b` and `gemma3:27b` scored 5/5 under the documented strict prompt set.
 - The repository contains shell scripts intended for baseline verification and restore, plus manifests for Homebrew formulae, casks, and model inventories. On 2026-12-29, the two scripts in `scripts/` and both dated copies in `mac-studio-setup/` passed individual `bash -n` checks. Host operation remains unverified by those checks.
 - The documented inference paths are Ollama, LM Studio, and direct `mlx-lm`. Open WebUI is the documented chat front door. OpenClaw and SearXNG form the documented autonomous agent and private search layer.
@@ -87,7 +87,7 @@ Mac Studio M4 Max
   -> external OKH-Local NVMe storage
   -> Ollama, LM Studio, or direct mlx-lm inference
   -> Open WebUI for interactive local chat
-  -> OpenClaw / Larry for background agent work
+  -> OpenClaw / Larry and Hermes Agent for agent work
   -> SearXNG for private web search
   -> future RAG and vector storage layer
 ```
