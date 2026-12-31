@@ -80,7 +80,7 @@ Larry the Lobster is a muscular red lobster, lifeguard at Goo Lagoon in Bikini B
 This Larry's mandate mirrors the original: the original Larry protected Bikini Bottom from watery graves. This Larry protects the workflow from token waste and busywork.
 
 Workspace files:
-- `MEMORY.md` — seeded with identity, Council of AIs context, BFS firewall rule
+- `MEMORY.md` — seeded with identity, Council of AIs context, work/personal firewall rule
 - `IDENTITY.md` — Larry persona and SpongeBob universe context
 - `SOUL.md` — voice rules, constraints, signature line ("Larry's got it.")
 
