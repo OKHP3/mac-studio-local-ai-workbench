@@ -12,6 +12,21 @@ status: "operational"
 
 OpenClaw 2026.5.26 is installed, configured, and running as a persistent background agent on the Mac Studio M4 Max. The agent is named Larry.
 
+### Current state (checked in the live settings 2026-12-30)
+
+The rest of this page records the May 2026 build unless a section carries a later date.
+
+| Item | Now |
+|---|---|
+| Version | 2026.12.18 |
+| Main model | `ollama/muse-glimmer-1.5-64k` (65,536-token context) |
+| Backups, in order | `openai/gpt-6.2-sol`, `anthropic/claude-sonnet-5-5`, `ollama/gpt-oss:20b` |
+| Utility model | `lmstudio/liquid/lfm2.5-1.2b` |
+| Skills | A small shared set from OKHP3/skillz, read-only; the rest are searched when needed |
+| Sandbox | On for every session, without network access |
+| Access | Loopback, plus Jamie's own devices through Tailscale Serve |
+| Channels | Control UI and the iOS/iPadOS apps. iMessage is configured but off |
+
 ---
 
 ## What OpenClaw is
@@ -55,7 +70,7 @@ openclaw onboard
 
 ### Model
 
-**Primary: gemma3:27b** via Ollama (131k context window)
+**Primary in May 2026: gemma3:27b** via Ollama (131k context window). Replaced since; see Current state above.
 
 phi4:14b was attempted first but context-overflows on every message. OpenClaw loads the full workspace as system prompt at session start — approximately 12-13k tokens before any conversation begins. phi4:14b's 16k window cannot accommodate this. gemma3:27b handles the same load at under 10% of its 131k window.
 
@@ -134,7 +149,7 @@ This Larry's mandate mirrors the original: protect the workflow from token waste
 
 | File | Purpose |
 |---|---|
-| `MEMORY.md` | Jamie's identity, projects, Council of AIs context, BFS firewall |
+| `MEMORY.md` | Jamie's identity, projects, Council of AIs context, past-employer rules |
 | `IDENTITY.md` | Larry persona, SpongeBob universe context, character background |
 | `SOUL.md` | Voice rules, constraints, what Larry does not do |
 | `AGENTS.md` | Operating rules on the 2026.9.6 template: Larry procedures, Council routing, research standard, and the `## Tools` section (replaces the retired `TOOLS.md`) |
@@ -144,7 +159,7 @@ This Larry's mandate mirrors the original: protect the workflow from token waste
 
 Workspace location: `~/.openclaw/workspace/`
 
-**Deployment note (2026-09-25):** An audit found `SOUL.md`, `IDENTITY.md`, and `USER.md` were still the stock OpenClaw templates. The Larry soul authored on 2026-06-06 in `OKHP3/infusing-a-soul` (`souls/larry-the-lobster/workspace/`) had never been deployed. It is now live, rebuilt the same day on the OpenClaw 2026.9.6 templates (`TOOLS.md` and `HEARTBEAT.md` retired upstream; `USER.md` became a directive-based user model; Jamie's preferences moved out of `MEMORY.md` into `USER.md`). Pre-deployment copies are in `~/.openclaw/backups/pre-larry-soul-20260925/` and `pre-larry-v2-20260925/`. Source avatar renders are kept in `assets/openclaw/larry/` in this repository.
+**Deployment note (2026-09-25):** An audit found `SOUL.md`, `IDENTITY.md`, and `USER.md` were still the stock OpenClaw templates. The Larry soul authored on 2026-06-06 in `OKHP3/infusing-a-soul` (`souls/larry-the-lobster/workspace/`) had never been deployed. It is now live, rebuilt the same day on the OpenClaw 2026.9.6 templates (`TOOLS.md` and `HEARTBEAT.md` retired upstream; `USER.md` became a directive-based user model; Jamie's preferences moved out of `MEMORY.md` into `USER.md`). Pre-deployment copies are in `~/.openclaw/backups/pre-larry-soul-20260925/` and `pre-larry-v2-20260925/`. The avatar image is kept on the host only. It was removed from this repository on 2026-12-30.
 
 ---
 
@@ -217,8 +232,7 @@ Seen once on 2026.9.6 (September 2026). The cause was inferred, and `secrets rel
 
 - Gateway bound to 127.0.0.1 — not accessible from home network
 - SearXNG bound to 127.0.0.1 — not accessible from home network
-- BFS firewall baked into MEMORY.md as a hard constraint
-- No employer data, no BFS laptop visibility, no BFS OneDrive in agent scope
+- Past-employer rules in MEMORY.md and AGENTS.md: no confidential material, no employer documents in memory or retrieval
 - Shell execution enabled via skills — review before enabling new skills
 - Gateway token stored in openclaw.json — never committed
 
