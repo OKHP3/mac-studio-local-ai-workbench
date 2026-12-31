@@ -24,7 +24,7 @@ Must be resolved before the project can be called complete.
 | Resolve Edge PWA localhost auth | ✅ Done 2026-05-13 |
 | Backup baseline archive offsite (OneDrive) | ✅ Done 2026-05-18 |
 | ASUS VSCode extension cleanup | ⬜ Pending |
-| BFS VSCode extension cleanup | ⬜ Pending |
+| Second laptop VSCode extension cleanup | ⬜ Pending |
 
 ---
 
@@ -105,7 +105,7 @@ In order:
 
 1. ~~Backup archive offsite~~ ✅ Done 2026-05-18
 2. Run all Category 2 smoke tests
-3. Clean ASUS and BFS VSCode extensions
+3. Clean VSCode extensions on both laptops
 4. Audit `.zprofile`
 5. Set up Time Machine
 6. Run strict prompt benchmark on all 6 models

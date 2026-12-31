@@ -95,7 +95,7 @@ status: "complete"
 
 ## 2026-05-10 — VSCode extension audit across machines
 
-**Did:** Exported extension lists from ASUS personal laptop (62 extensions) and BFS work laptop (72 extensions). Conducted full cross-machine audit — identified Windows-only, work-specific, and redundant extensions. Built three MVP extension lists. Installed 43 extensions on Mac Studio via bulk `code --install-extension` command. Enabled VSCode Settings Sync signed in with GitHub.
+**Did:** Exported extension lists from ASUS personal laptop (62 extensions) and a second laptop (72 extensions). Conducted full cross-machine audit — identified Windows-only, work-specific, and redundant extensions. Built three MVP extension lists. Installed 43 extensions on Mac Studio via bulk `code --install-extension` command. Enabled VSCode Settings Sync signed in with GitHub.
 
 **Worked:** All 43 extensions installed clean in one pass. Settings Sync pushing Solarized Light theme across machines.
 
@@ -151,7 +151,7 @@ status: "complete"
 
 ## 2026-05-28 — Larry goes live
 
-**Did:** Named agent Larry, modeled after Larry the Lobster from SpongeBob SquarePants. Rewrote `IDENTITY.md` with full character context and `SOUL.md` with voice rules and constraints. Seeded `MEMORY.md` from a multi-AI identity consolidation (Claude + ChatGPT + Copilot + Perplexity + Gemini + Notion) — agent now context-aware about Jamie, the Council of AIs stack, active projects, and the BFS firewall. Ran `openclaw doctor` — corrected context windows for all 7 configured models, raised bootstrap character limit to 20,000. Fixed clawhub and mcporter binary paths (`npm install -g clawhub mcporter`). Deployed SearXNG in Docker on port 8888, enabled JSON API, configured as Larry's web_search provider. Set `tools.profile` to `full` (was `coding`, which stripped web tools). Confirmed web_search returning results via SearXNG. Eligible skill count: 28.
+**Did:** Named agent Larry, modeled after Larry the Lobster from SpongeBob SquarePants. Rewrote `IDENTITY.md` with full character context and `SOUL.md` with voice rules and constraints. Seeded `MEMORY.md` from a multi-AI identity consolidation (Claude + ChatGPT + Copilot + Perplexity + Gemini + Notion) — agent now context-aware about Jamie, the Council of AIs stack, active projects, and the work/personal firewall. Ran `openclaw doctor` — corrected context windows for all 7 configured models, raised bootstrap character limit to 20,000. Fixed clawhub and mcporter binary paths (`npm install -g clawhub mcporter`). Deployed SearXNG in Docker on port 8888, enabled JSON API, configured as Larry's web_search provider. Set `tools.profile` to `full` (was `coding`, which stripped web tools). Confirmed web_search returning results via SearXNG. Eligible skill count: 28.
 
 **Worked:** Larry introduced himself correctly on cold start from workspace files alone — no session history required. Web search confirmed functional via SearXNG JSON API. Control UI at localhost:18789 stable.
 
