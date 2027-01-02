@@ -3,6 +3,7 @@ name: Validate technology tracking
 on:
   pull_request:
     paths:
+      - ".gitattributes"
       - ".github/**"
       - "config/technology-inventory.json"
       - "package*.json"
@@ -14,6 +15,7 @@ on:
   push:
     branches: [main]
     paths:
+      - ".gitattributes"
       - ".github/**"
       - "config/technology-inventory.json"
       - "package*.json"
